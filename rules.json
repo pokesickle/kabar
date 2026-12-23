@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "updated": "2026-12-24",
+  "app": { "version": 1, "url": "" },
+  "feeds": [
+    {
+      "topic": "economy", "source": "",
+      "url": "https://news.google.com/rss/search?q=(rupiah+OR+IHSG+OR+%22Bank+Indonesia%22+OR+APBN+OR+OJK+OR+Danantara+OR+investasi+OR+inflasi)+(site:kontan.co.id+OR+site:bisnis.com+OR+site:katadata.co.id+OR+site:kompas.com+OR+site:cnbcindonesia.com+OR+site:tempo.co+OR+site:detik.com+OR+site:cnnindonesia.com)+when:1d&hl=id&gl=ID&ceid=ID:id",
+      "spare": { "source": "CNBC Indonesia", "url": "https://www.cnbcindonesia.com/market/rss" }
+    },
+    {
+      "topic": "global", "source": "",
+      "url": "https://news.google.com/rss/search?q=(Fed+OR+%22Federal+Reserve%22+OR+inflation+OR+%22oil+prices%22+OR+tariffs+OR+%22US+dollar%22+OR+%22China+economy%22+OR+OPEC)+(site:reuters.com+OR+site:cnbc.com+OR+site:apnews.com+OR+site:bbc.com+OR+site:ft.com+OR+site:bloomberg.com)+when:1d&hl=en-US&gl=US&ceid=US:en",
+      "spare": { "source": "BBC", "url": "https://feeds.bbci.co.uk/news/business/rss.xml" }
+    },
+    {
+      "topic": "politics", "source": "",
+      "url": "https://news.google.com/rss/search?q=(Prabowo+OR+DPR+OR+kabinet+OR+pemilu+OR+KPU+OR+partai)+(site:nasional.kompas.com+OR+site:news.detik.com+OR+site:tempo.co+OR+site:cnnindonesia.com+OR+site:katadata.co.id+OR+site:mediaindonesia.com+OR+site:liputan6.com+OR+site:beritasatu.com+OR+site:merdeka.com)+when:1d&hl=id&gl=ID&ceid=ID:id",
+      "spare": { "source": "Sindonews", "url": "https://nasional.sindonews.com/rss", "only": "<category>Politik</category>" }
+    },
+    {
+      "topic": "law", "source": "",
+      "url": "https://news.google.com/rss/search?q=(Kejagung+OR+%22Satgas+PKH%22+OR+KPK+OR+korupsi+OR+Propam+OR+Kompolnas+OR+Kapolda+OR+Kapolres+OR+Bareskrim+OR+%22eks+Kapolri%22)+(site:nasional.kompas.com+OR+site:megapolitan.kompas.com+OR+site:news.detik.com+OR+site:tempo.co+OR+site:cnnindonesia.com+OR+site:liputan6.com+OR+site:beritasatu.com+OR+site:merdeka.com)+when:1d&hl=id&gl=ID&ceid=ID:id",
+      "spare": { "source": "Sindonews", "url": "https://nasional.sindonews.com/rss", "only": "<category>Hukum</category>" }
+    }
+  ],
+  "publishers": [
+    { "match": "cnbc indonesia|cnbcindonesia", "name": "CNBC Indonesia", "owner": "CT Corp" },
+    { "match": "cnn indonesia|cnnindonesia", "name": "CNN Indonesia", "owner": "CT Corp" },
+    { "match": "detik", "name": "Detik", "owner": "CT Corp" },
+    { "match": "kontan", "name": "Kontan", "owner": "Kompas Gramedia" },
+    { "match": "kompas", "name": "Kompas", "owner": "Kompas Gramedia" },
+    { "match": "tribun", "name": "Tribunnews", "owner": "Kompas Gramedia" },
+    { "match": "bisnis", "name": "Bisnis Indonesia", "owner": "Bisnis Indonesia" },
+    { "match": "tempo", "name": "Tempo", "owner": "Tempo" },
+    { "match": "katadata|databoks", "name": "Katadata", "owner": "Katadata" },
+    { "match": "liputan6", "name": "Liputan6", "owner": "Emtek" },
+    { "match": "merdeka", "name": "Merdeka", "owner": "Emtek" },
+    { "match": "beritasatu", "name": "BeritaSatu", "owner": "B Universe" },
+    { "match": "media indonesia|mediaindonesia", "name": "Media Indonesia", "owner": "Media Group" },
+    { "match": "sindo", "name": "Sindonews", "owner": "MNC" },
+    { "match": "financial times", "name": "Financial Times", "owner": "Financial Times" },
+    { "match": "reuters", "name": "Reuters", "owner": "Reuters" },
+    { "match": "bloomberg", "name": "Bloomberg", "owner": "Bloomberg" },
+    { "match": "ap news|associated press", "name": "AP", "owner": "AP" },
+    { "match": "^bbc", "name": "BBC", "owner": "BBC" },
+    { "match": "^cnbc$", "name": "CNBC", "owner": "CNBC" }
+  ],
+  "law": "kejagung|kejaksaan|jaksa agung|\\bkpk\\b|korupsi|koruptor|satgas pkh|propam|kompolnas|kapolri|kapolda|kapolres|\\bpolri\\b|bareskrim|tppu|tersangka|divonis|\\bott\\b|makar",
+  "signals": [
+    { "id": "bi-rate", "topics": ["economy", "global"], "label": "Bank Indonesia rate", "points": 48, "event": true, "match": "bi[- ]rate|suku bunga (acuan|bi)|bank indonesia (raises|hikes|cuts|holds)|rapat dewan gubernur" },
+    { "id": "rupiah", "topics": ["economy", "global"], "label": "Rupiah", "points": 38, "match": "(?<!triliun |triliunan |miliar |miliaran |juta |jutaan |ribu )rupiah|dolar as|\\bvalas\\b|cadangan devisa" },
+    { "id": "indonesia-abroad", "topics": ["global"], "label": "Indonesia", "points": 44, "match": "indonesia|jakarta" },
+    { "id": "ratings", "topics": ["economy"], "label": "Ratings and foreign investors", "points": 36, "match": "moody|fitch|peringkat utang|\\bmsci\\b|\\bftse\\b|bank dunia|\\bimf\\b" },
+    { "id": "budget", "topics": ["economy", "politics"], "label": "State budget and debt", "points": 34, "match": "\\bapbn\\b|defisit|bunga utang|utang (negara|pemerintah|luar negeri)|\\bsbn\\b|surat utang|debt switch" },
+    { "id": "prices", "topics": ["economy", "politics"], "label": "Prices and subsidies", "points": 28, "match": "inflasi|harga (beras|pangan|bbm)|pertalite|subsidi|bahan pokok" },
+    { "id": "trade", "topics": ["economy"], "label": "Trade", "points": 26, "match": "\\bekspor|\\bimpor\\b|neraca (dagang|perdagangan)|tarif (as|trump|impor)" },
+    { "id": "central-bank", "topics": ["economy"], "label": "Bank Indonesia", "points": 24, "match": "bank indonesia|(?-i:\\bBI\\b)" },
+    { "id": "market-abuse", "topics": ["economy"], "label": "Market misconduct", "points": 26, "match": "manipulasi saham|goreng saham|(denda|sanksi|bekukan).*sekuritas|sekuritas.*(denda|sanksi|disanksi)" },
+    { "id": "stocks", "topics": ["economy"], "label": "Stock market", "points": 20, "match": "\\bihsg\\b|\\bbei\\b|dana asing" },
+    { "id": "state-firms", "topics": ["economy", "politics"], "label": "State companies", "points": 20, "match": "danantara|\\bbumn\\b|himbara|pertamina" },
+    { "id": "banks", "topics": ["economy"], "label": "Banks", "points": 18, "match": "likuiditas|kredit macet|\\blps\\b|serangan siber|bank .*(tutup|gagal)" },
+    { "id": "us-data", "topics": ["global"], "label": "US inflation and rates", "points": 46, "event": true, "match": "(sticky|soft|hot|cooler) (us |u\\.s\\. )?inflation|inflation.*(shows?|rose|climbed|fell|rises|jumps|cools|slows|hits)|\\bfed (raises|hikes|lifts|cuts|holds)|payrolls (rise|rose|fall|fell|jump|surge)|core pce signals" },
+    { "id": "us-rates", "topics": ["global"], "label": "US interest rates", "points": 40, "match": "\\bfed\\b|fed's|federal reserve|\\bfomc\\b|rate (hike|cut)s?|\\bpce\\b|u\\.?s\\.? inflation|payrolls|10-year yield|treasury" },
+    { "id": "crisis", "topics": ["global"], "label": "Financial stress", "points": 40, "match": "\\bcrash|default(s|ed)?\\b|recession|bank run|collapse|contagion|emergency (cut|meeting)" },
+    { "id": "oil", "topics": ["global"], "label": "Oil", "points": 32, "match": "\\boil\\b|crude|brent|\\bopec\\b" },
+    { "id": "tariffs", "topics": ["global"], "label": "Tariffs and sanctions", "points": 32, "match": "tariff|trade war|sanction|export (ban|curb)" },
+    { "id": "dollar", "topics": ["global"], "label": "US dollar", "points": 32, "match": "(?<!canadian |australian |hong kong )\\bdollar\\b" },
+    { "id": "china", "topics": ["global"], "label": "China", "points": 28, "match": "\\bchina|yuan|beijing" },
+    { "id": "conflict", "topics": ["global"], "label": "Conflict", "points": 26, "match": "\\bwar\\b|attacks?\\b|missile|\\biran|\\bisrael|taiwan|middle east" },
+    { "id": "commodities", "topics": ["global"], "label": "Commodities", "points": 24, "match": "\\bcoal\\b|palm oil|nickel|copper|\\bgold\\b" },
+    { "id": "unrest", "topics": ["politics", "law"], "label": "Unrest and security", "points": 38, "match": "unjuk rasa|kerusuhan|\\bmakar\\b|darurat|demo besar" },
+    { "id": "cabinet", "topics": ["politics"], "label": "Cabinet", "points": 30, "match": "reshuffle|kabinet|menkeu|menteri keuangan|menteri .*(mundur|dicopot)" },
+    { "id": "laws", "topics": ["politics"], "label": "New laws", "points": 20, "match": "\\bruu\\b|undang-undang|\\buu\\b|mahkamah konstitusi|(?-i:\\bMK\\b)" },
+    { "id": "elections", "topics": ["politics"], "label": "Elections", "points": 20, "match": "pemilu|\\bkpu\\b|pilkada|\\bdkpp\\b|kursi dpr" },
+    { "id": "president", "topics": ["politics"], "label": "President", "points": 16, "match": "prabowo|\\bwapres\\b|istana" },
+    { "id": "state-money", "topics": ["law", "politics"], "label": "State money", "points": 32, "match": "satgas pkh|(kejagung|kejaksaan|negara).*(triliun|\\d ?t\\b)|(triliun|\\d ?t\\b).*negara|rampas|perampasan aset" },
+    { "id": "police", "topics": ["law"], "label": "Police conduct", "points": 30, "match": "propam|kompolnas|kapolri|(eks|mantan) kap|dipecat polri|sidang etik|disidang etik|intervensi|polri pecat|petinggi polisi" },
+    { "id": "suspicious", "topics": ["law"], "label": "Suspicious case", "points": 28, "match": "janggal|kejanggalan|misteri|anak (eks|mantan)|tewas(nya)? di rumah|kematian (bos|.*rumah)|kasus (tewas|kematian)" },
+    { "id": "graft", "topics": ["law"], "label": "Corruption", "points": 26, "match": "\\bkpk\\b|korupsi|koruptor|\\bott\\b|tppu|suap|lhkpn" },
+    { "id": "high-office", "topics": ["law"], "label": "Senior officials", "points": 26, "match": "gubernur|menteri|menag|bupati|wali kota|jenderal|irjen|dirjen|divonis" },
+    { "id": "scams", "topics": ["law", "economy"], "label": "Scams and gambling", "points": 16, "match": "judol|pinjol|pinjaman online|penipuan|\\bscam" }
+  ],
+  "bigSum": "triliun|rp ?\\d+([.,]\\d+)? ?t\\b|\\btrillion\\b",
+  "shock": "anjlok|ambruk|\\brekor\\b|terendah|terburuk|trading halt|record low|plunge|emergency|surprise|krisis",
+  "routine": [
+    { "id": "stock-moves", "match": "\\bihsg\\b.*(naik|turun|menguat|melemah|merah|hijau|dibuka|ditutup|sesi|melesat|mendatar|bergerak)|(dibuka|ditutup).*\\bihsg\\b" },
+    { "id": "rupiah-moves", "match": "(rupiah|kurs).*(dibuka|ditutup|per dolar|per dollar|pagi ini|hari ini)|(dibuka|ditutup).*rupiah" }
+  ],
+  "skip": "^\\s*(foto|video|infografis|populer|gaspol|timeline|potret|watch|commentary|world business report|\\[)|rekomendasi|saham pilihan|saham ini|top gainers|jadwal|periksa kurs|berita terkini harian|grand launch|canadian dollar|santa rally|suntik mati|akhiri hidup|gantung diri|tembak(?!au)|pistol|pelipis|detik-detik|jenazah|autopsi|perkosa|kekerasan seksual|cabul|sidang anak|databoks",
+  "abroad": "malaysia|anwar ibrahim|umno|filipina|thailand|australia|singapura|vietnam",
+  "home": "\\bri\\b|indonesia|prabowo",
+  "common": "yang dan dari untuk dengan pada ini itu akan soal bisa jadi tak tidak saat usai hingga sampai lebih para hari jelang libur natal nataru tahun baru akhir desember senin selasa rabu kamis jumat sabtu minggu 2026 2027 indonesia kata sebut minta kasus terkait buntut ungkap the and for with its from that this into over after says say new year week ahead what how why could will has have are but"
+}
