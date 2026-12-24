@@ -1,23 +1,25 @@
 #!/usr/bin/env python3
 """Checks rules.json as the app does, and asks every source. Ends with OK, or lists what is wrong and exits with 1."""
-import concurrent.futures, email.utils, html, json, pathlib, subprocess, sys, time
+import concurrent.futures, email.utils, html, json, pathlib, subprocess, sys, time, urllib.parse
 
 try:
     import regex
+    from bs4 import BeautifulSoup
 except ImportError:
-    sys.exit("Run: pip install regex")
+    sys.exit("Run: pip install regex beautifulsoup4 lxml")
 
 TOPICS = {"economy", "global", "politics", "law"}
 KEYS = {"version", "updated", "feeds", "publishers", "law", "signals", "bigSum", "shock", "routine", "skip", "abroad", "home", "common"}
 LEAST = 5          # fresh headlines that a main source has to have
+READ = {"kompas", "detik", "cnbc indonesia", "cnn indonesia"}   # their articles open in the app's reading view
 RATE = "https://api.frankfurter.dev/v1/latest?base=USD&symbols=IDR"
 problems, notes = [], []
 
 
-def get(url):
-    for wait in (0, 5, 20):
+def get(url, form=None, waits=(0, 5, 20)):
+    for wait in waits:
         time.sleep(wait)
-        run = subprocess.run(["curl", "-sSL", "-m", "30", "-A", "Kabar/1.0 (Android; personal news reader)", "-w", "\n%{http_code}", url], capture_output=True, text=True, errors="replace")
+        run = subprocess.run(["curl", "-sSL", "--compressed", "-m", "30", "-A", "Mozilla/5.0 (Linux; Android) Kabar", "-w", "\n%{http_code}"] + (["--data", form] if form else []) + [url], capture_output=True, text=True, errors="replace")
         body, _, code = run.stdout.rpartition("\n")
         if code == "200":
             return body
@@ -40,7 +42,7 @@ def items(xml, only=""):
         except (TypeError, ValueError):
             continue
         if title and field(item, "link").startswith("https://"):
-            out.append((title.removesuffix(" - " + source), source, at))
+            out.append((title.removesuffix(" - " + source), source, at, field(item, "link")))
     return out
 
 
@@ -75,7 +77,7 @@ signals = [(s, pattern(s["id"], s["match"])) for s in rules["signals"]]
 
 print(f"Rules version {rules['version']}, {rules['updated']}")
 jobs = [(f["topic"], f["url"], "", LEAST) for f in rules["feeds"]] + [(f["topic"] + " spare", f["spare"]["url"], f["spare"].get("only", ""), 1) for f in rules["feeds"] if f.get("spare")]
-now, plain, unknown, hits = time.time(), {}, set(), {}
+now, plain, unknown, hits, pool_of_links = time.time(), {}, set(), {}, []
 
 
 def ask(job):
@@ -93,7 +95,8 @@ with concurrent.futures.ThreadPoolExecutor(4) as pool:
             problems.append(f"{name} has {len(fresh)} fresh headlines" + (f" ({error})" if error else ""))
         if name in TOPICS:
             unknown |= {i[1] for i in fresh if not any(p.search(i[1]) for p in publishers)}
-            for title, _, _ in fresh:
+            pool_of_links += [(i[1], i[3]) for i in fresh if not skip.search(i[0])]
+            for title, *_ in fresh:
                 if skip.search(title):
                     continue
                 on = [s["id"] for s, p in signals if name in s["topics"] and p.search(title)]
@@ -101,6 +104,41 @@ with concurrent.futures.ThreadPoolExecutor(4) as pool:
                     hits[i] = hits.get(i, 0) + 1
                 if not on:
                     plain.setdefault(name, []).append(title)
+
+
+def follow(link):
+    """Where a Google News link leads, asked as the app asks it."""
+    page = get(link, waits=(0,))
+    mark = lambda n: regex.search(r'data-n-a-%s="([^"]+)"' % n, page)[1]
+    inner = '["garturlreq",[["X","X",["X","X"],null,null,1,1,"US:en",null,1,null,null,null,null,null,0,1],"X","X",1,[1,1,1],1,1,null,0,0,null,0],"%s",%s,"%s"]' % (mark("id"), mark("ts"), mark("sg"))
+    reply = get("https://news.google.com/_/DotsSplashUi/data/batchexecute", "f.req=" + urllib.parse.quote(json.dumps([[["Fbv4je", inner, None, "generic"]]])), (0,))
+    row = json.loads(next(line for line in reply.splitlines() if "garturlres" in line))[0]
+    return json.loads(row[2])[1]
+
+
+reading = rules.get("reading", {})
+if reading:
+    noise, whole = pattern("reading.noise", reading["noise"]), [(pattern("reading.whole", w["match"]), w["add"]) for w in reading.get("whole", [])]
+    done = {}
+    for source, link in pool_of_links:
+        name = next((n for n in READ if source.lower().startswith(n.replace(" ", "")) or source.lower().startswith(n)), None)
+        if name is None or done.get(name, (0, 0))[0] >= 500 or done.get(name, (0, 0))[1] >= 3:
+            continue
+        size, tries = 0, done.get(name, (0, 0))[1] + 1
+        try:
+            address = follow(link).split("#")[0]
+            add = next((a for p, a in whole if p.search(address)), None)
+            page = BeautifulSoup(get(address.split("?")[0] + "?" + add if add else address, waits=(0,)), "lxml")
+            for part in page.select(reading["drop"]):
+                part.decompose()
+            size = max((sum(len(t) for t in (p.get_text(" ", strip=True) for p in body.find_all("p")) if not noise.search(t)) or len(body.get_text(" ", strip=True)) for body in page.select(reading["body"])), default=0)
+        except Exception as error:
+            print(f"article {name}: {type(error).__name__} {str(error)[:80]}")
+        done[name] = (size, tries)
+    for name, (size, tries) in sorted(done.items()):
+        print(f"article {name:16} {size} characters after {tries} tries")
+    if done and sum(size >= 500 for size, _ in done.values()) < (len(done) + 1) // 2:
+        problems.append("Most articles cannot be read: look at reading.body and reading.drop, or at follow()")
 try:
     print("rate             US$1 = Rp%s" % json.loads(get(RATE))["rates"]["IDR"])
 except Exception as error:

@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "updated": "2026-12-24",
+  "version": 2,
+  "updated": "2026-12-25",
   "app": { "version": 1, "url": "" },
   "feeds": [
     {
@@ -90,5 +90,12 @@
   "skip": "^\\s*(foto|video|infografis|populer|gaspol|timeline|potret|watch|commentary|world business report|\\[)|rekomendasi|saham pilihan|saham ini|top gainers|jadwal|periksa kurs|berita terkini harian|grand launch|canadian dollar|santa rally|suntik mati|akhiri hidup|gantung diri|tembak(?!au)|pistol|pelipis|detik-detik|jenazah|autopsi|perkosa|kekerasan seksual|cabul|sidang anak|databoks",
   "abroad": "malaysia|anwar ibrahim|umno|filipina|thailand|australia|singapura|vietnam",
   "home": "\\bri\\b|indonesia|prabowo",
+  "reading": {
+    "drop": "script, style, noscript, iframe, form, button, nav, aside, footer, header, svg, video, .noncontent, .parallaxindetail, .staticdetail_container, .gate-kgplus, .kompasidRec, .kgnw-middle, #showcase, .rundown, .linksisip, .lihatjg, .detail__body-tag, .topiksisip, .inner-link-baca-juga, .track-bacajuga, .related, .read__article, .social-share, .share, .ads, .advertisement, [class*=banner], [class*=paywall], [class*=newsletter], [data-component=links-block], [data-component=topic-list], [data-component=ad-slot]",
+    "noise": "^(baca juga|daftar isi$|terpopuler$|\\d+ (minutes|hours|days?) ago$|(reporter|editor):? |baca:|lihat juga|simak |tonton |saksikan |halaman |advertisement|scroll to continue|\\[?gambas|hemat \\d+%|cek berita|ikuti (terus )?berita|dapatkan update|dapatkan berita|follow |copyright|\\(?[a-z]{2,4}/[a-z]{2,4}\\)$)|\\[gambas:|langganan kompas|dukungan kepada kompas|saluran whatsapp|google news",
+    "body": ".read__content, .detail__body-text, .detail-text, .artikel__content, #detail-desc",
+    "closed": "^(reuters|cnbc|financial times|bloomberg|ap)$",
+    "whole": [{ "match": "kompas\\.com/read/", "add": "page=all" }]
+  },
   "common": "yang dan dari untuk dengan pada ini itu akan soal bisa jadi tak tidak saat usai hingga sampai lebih para hari jelang libur natal nataru tahun baru akhir desember senin selasa rabu kamis jumat sabtu minggu 2026 2027 indonesia kata sebut minta kasus terkait buntut ungkap the and for with its from that this into over after says say new year week ahead what how why could will has have are but"
 }
