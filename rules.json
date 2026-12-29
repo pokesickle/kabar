@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "updated": "2026-12-29",
+  "version": 4,
+  "updated": "2026-12-30",
   "app": { "version": 1, "url": "" },
   "feeds": [
     {
@@ -25,6 +25,9 @@
     }
   ],
   "publishers": [
+    {"match": "^mixmag asia", "name": "Mixmag Asia", "owner": "Mixmag", "group": "Club press"},
+    {"match": "^mixmag", "name": "Mixmag", "owner": "Mixmag", "group": "Club press"},
+    {"match": "^dj ?mag", "name": "DJ Mag", "owner": "DJ Mag", "group": "Club press"},
     { "match": "cnbc indonesia|cnbcindonesia", "name": "CNBC Indonesia", "owner": "CT Corp" },
     { "match": "cnn indonesia|cnnindonesia", "name": "CNN Indonesia", "owner": "CT Corp" },
     { "match": "detik", "name": "Detik", "owner": "CT Corp" },
@@ -39,16 +42,20 @@
     { "match": "beritasatu", "name": "BeritaSatu", "owner": "B Universe" },
     { "match": "media indonesia|mediaindonesia", "name": "Media Indonesia", "owner": "Media Group" },
     { "match": "sindo", "name": "Sindonews", "owner": "MNC" },
-    { "match": "financial times", "name": "Financial Times", "owner": "Financial Times" },
-    { "match": "reuters", "name": "Reuters", "owner": "Reuters" },
-    { "match": "bloomberg", "name": "Bloomberg", "owner": "Bloomberg" },
-    { "match": "ap news|associated press", "name": "AP", "owner": "AP" },
-    { "match": "^bbc", "name": "BBC", "owner": "BBC" },
-    { "match": "^cnbc$", "name": "CNBC", "owner": "CNBC" }
+    { "match": "nusa ?bali", "name": "NusaBali", "owner": "NusaBali" },
+    { "match": "radar ?bali", "name": "Radar Bali", "owner": "Jawa Pos" },
+    { "match": "^antara|antaranews", "name": "Antara", "owner": "Antara" },
+    { "match": "financial times", "name": "Financial Times", "owner": "Financial Times", "group": "Abroad" },
+    { "match": "reuters", "name": "Reuters", "owner": "Reuters", "group": "Abroad" },
+    { "match": "bloomberg", "name": "Bloomberg", "owner": "Bloomberg", "group": "Abroad" },
+    { "match": "ap news|associated press", "name": "AP", "owner": "AP", "group": "Abroad" },
+    { "match": "^bbc", "name": "BBC", "owner": "BBC", "group": "Abroad" },
+    { "match": "^cnbc$", "name": "CNBC", "owner": "CNBC", "group": "Abroad" }
   ],
   "law": "kejagung|kejaksaan|jaksa agung|\\bkpk\\b|korupsi|koruptor|satgas pkh|propam|kompolnas|kapolri|kapolda|kapolres|\\bpolri\\b|bareskrim|tppu|tersangka|divonis|\\bott\\b|makar",
   "signals": [
     { "id": "bi-rate", "topics": ["economy", "global"], "label": "Bank Indonesia rate", "points": 48, "event": true, "match": "bi[- ]rate|suku bunga (acuan|bi)|bank indonesia (raises|hikes|cuts|holds)|rapat dewan gubernur" },
+    { "id": "rupiah-record", "topics": ["economy", "global"], "label": "Rupiah record", "points": 58, "event": true, "match": "(rupiah|\\bidr\\b).*(rekor|terendah|terburuk|terlemah|record low|all-time low|weakest (ever|on record))|(rekor (baru )?(terendah|terburuk|terlemah)|record low|all-time low).*(rupiah|\\bidr\\b)" },
     { "id": "rupiah", "topics": ["economy", "global"], "label": "Rupiah", "points": 38, "match": "(?<!triliun |triliunan |miliar |miliaran |juta |jutaan |ribu )rupiah|dolar as|\\bvalas\\b|cadangan devisa" },
     { "id": "indonesia-abroad", "topics": ["global"], "label": "Indonesia", "points": 44, "match": "indonesia|jakarta" },
     { "id": "ratings", "topics": ["economy"], "label": "Ratings and foreign investors", "points": 36, "match": "moody|fitch|peringkat utang|\\bmsci\\b|\\bftse\\b|bank dunia|\\bimf\\b" },
@@ -62,7 +69,7 @@
     { "id": "banks", "topics": ["economy"], "label": "Banks", "points": 18, "match": "likuiditas|kredit macet|\\blps\\b|serangan siber|bank .*(tutup|gagal)" },
     { "id": "us-data", "topics": ["global"], "label": "US inflation and rates", "points": 46, "event": true, "match": "(sticky|soft|hot|cooler) (us |u\\.s\\. )?inflation|inflation.*(shows?|rose|climbed|fell|rises|jumps|cools|slows|hits)|\\bfed (raises|hikes|lifts|cuts|holds)|payrolls (rise|rose|fall|fell|jump|surge)|core pce signals" },
     { "id": "us-rates", "topics": ["global"], "label": "US interest rates", "points": 40, "match": "\\bfed\\b|fed's|federal reserve|\\bfomc\\b|rate (hike|cut)s?|\\bpce\\b|u\\.?s\\.? inflation|payrolls|10-year yield|treasury" },
-    { "id": "crisis", "topics": ["global"], "label": "Financial stress", "points": 40, "match": "\\bcrash|default(s|ed)?\\b|recession|bank run|collapse|contagion|emergency (cut|meeting)" },
+    { "id": "crisis", "topics": ["global"], "label": "Financial stress", "points": 40, "match": "(market|stocks?\\b|shares|bonds?\\b|currenc|crypto|bitcoin|prices?\\b|\\bbank|econom|wall street|lira|peso|yen\\b|rupee).*(\\bcrash|collapse)|(\\bcrash|collapse).*(market|stocks?\\b|shares|bonds?\\b|currenc|crypto|bitcoin|prices?\\b|\\bbank|econom|wall street|lira|peso|yen\\b|rupee)|flash crash|default(s|ed)?\\b|recession|bank run|contagion|emergency (cut|meeting)" },
     { "id": "oil", "topics": ["global"], "label": "Oil", "points": 32, "match": "\\boil\\b|crude|brent|\\bopec\\b" },
     { "id": "tariffs", "topics": ["global"], "label": "Tariffs and sanctions", "points": 32, "match": "tariff|trade (war|truce)|sanction|export[- ](ban|curb|control)|chip (curb|control|export)" },
     { "id": "dollar", "topics": ["global"], "label": "US dollar", "points": 32, "match": "(?<!canadian |australian |hong kong )\\bdollar\\b" },
@@ -79,8 +86,56 @@
     { "id": "suspicious", "topics": ["law"], "label": "Suspicious case", "points": 28, "match": "janggal|kejanggalan|misteri|anak (eks|mantan)|tewas(nya)? di rumah|kematian (bos|.*rumah)|kasus (tewas|kematian)" },
     { "id": "graft", "topics": ["law"], "label": "Corruption", "points": 26, "match": "\\bkpk\\b|korupsi|koruptor|\\bott\\b|tppu|suap|lhkpn" },
     { "id": "high-office", "topics": ["law"], "label": "Senior officials", "points": 26, "match": "gubernur|menteri|menag|bupati|wali kota|jenderal|irjen|dirjen|divonis" },
-    { "id": "scams", "topics": ["law", "economy"], "label": "Scams and gambling", "points": 16, "match": "judol|pinjol|pinjaman online|penipuan|\\bscam" }
+    { "id": "scams", "topics": ["law", "economy"], "label": "Scams and gambling", "points": 16, "match": "judol|pinjol|pinjaman online|penipuan|\\bscam" },
+    {"id": "club-tax", "topics": ["nightlife"], "label": "Entertainment tax", "points": 60, "far": 26, "match": "(pajak hiburan|\\bpbjt\\b|entertainment tax).*(naik|turun|tarif|aturan|perda\\b|raperda|pergub|batal|insentif|diskon|bebas|\\d ?persen|\\d ?%|rise|hike|cut|new)|(naik|turun|tarif|aturan|raperda|pergub|batal|insentif|new).*(pajak hiburan|\\bpbjt\\b|entertainment tax)"},
+    {"id": "club-ban", "topics": ["nightlife"], "label": "Ban on clubs", "points": 60, "far": 26, "match": "moratorium|(larang|dilarang|setop|hentikan|\\bban(s|ned)?\\b).*(kelab|klub malam|night ?club|\\bclubs?\\b|diskote[kq]|diskotik|beach ?club|hiburan malam|\\bthm\\b|karaoke|\\bfestival)|(kelab|klub malam|night ?club|\\bclubs?\\b|diskote[kq]|diskotik|beach ?club|hiburan malam|\\bthm\\b|karaoke|\\bfestival).*(dilarang|moratorium|\\bban(s|ned)?\\b)"},
+    {"id": "club-hours", "topics": ["nightlife"], "label": "Closing hours", "points": 60, "far": 26, "match": "jam (operasional|buka|tutup)|(wajib|harus|diminta|diimbau) tutup|tutup (selama|saat|sementara|total)|tidak (boleh )?beroperasi|dilarang (buka|beroperasi)|(operating|opening|closing) hours|curfew"},
+    {"id": "club-alcohol-ban", "topics": ["nightlife"], "label": "Alcohol ban or tax rise", "points": 60, "far": 14, "match": "(larang|dilarang|\\bruu\\b|\\bban(s|ned)?\\b|naik(kan)?\\b|kenaikan|raise).*(\\bmiras\\b|minuman (beralkohol|keras)|alcohol)|(\\bmiras\\b|minuman (beralkohol|keras)|alcohol).*(dilarang|\\bban(s|ned)?\\b|naik\\b|dinaikkan)"},
+    {"id": "club-safety", "topics": ["nightlife"], "label": "Club safety", "points": 60, "far": 44, "match": "(kebakaran|terbakar|tewas|roboh|ambruk|(?<!on )\\bfire\\b|killed|stampede|crush(ed)?\\b|collapses?).*(kelab|klub malam|night ?club|\\bclubs?\\b|diskote[kq]|diskotik|beach ?club|hiburan malam|\\bthm\\b|karaoke|\\bfestival)|(kelab|klub malam|night ?club|\\bclubs?\\b|diskote[kq]|diskotik|beach ?club|hiburan malam|\\bthm\\b|karaoke|\\bfestival).*(kebakaran|terbakar|tewas|roboh|ambruk|(?<!on )\\bfire\\b|killed|stampede|crush(ed)?\\b|collapses?)"},
+    {"id": "club-alcohol", "topics": ["nightlife"], "label": "Alcohol rules", "points": 44, "far": 14, "match": "(aturan|cukai|tarif|pajak|izin|perda|perpres|permendag|impor|rules?|tax).*(\\bmiras\\b|minuman (beralkohol|keras)|\\barak\\b|alcohol)|(\\bmiras\\b|minuman (beralkohol|keras)|alcohol).*(aturan|cukai|tarif|pajak|izin|perda|perpres|permendag|impor|rules?|tax)"},
+    {"id": "club-raid", "topics": ["nightlife"], "label": "Raids", "points": 44, "far": 12, "match": "razia|dirazia|digerebek|gerebek|sidak|\\braid(s|ed)?\\b|drug bust|pemerasan|dites urine|tes urine|positif (sabu|narkoba|etomidate)"},
+    {"id": "club-licence", "topics": ["nightlife"], "label": "Licences and closures", "points": 44, "far": 28, "match": "\\bizin|perizinan|disegel|segel|\\b(di)?tutup\\b|dicabut|penutupan|licen[cs]\\w*|shuts? down|to close\\b|\\bcloses?\\b|closure"},
+    {"id": "festival-change", "topics": ["nightlife"], "label": "Festival changes", "points": 44, "far": 30, "match": "(\\bdwp|djakarta warehouse|festival).*(batal|ditunda|pindah|cancel|postpone|called off|terakhir|tutup rangkaian|2027)|(batal|cancel|postpone).*festival"},
+    {"id": "club-business", "topics": ["nightlife"], "label": "Club business", "points": 30, "far": 26, "match": "omzet|pendapatan|penerimaan|setoran|okupansi|merugi|bangkrut|\\bsepi\\b|bertahan|revenue|industry|economy|ticket (sales|prices)|night(life)? (czar|mayor|economy|policy)|policy|investor|akuisisi|acqui"},
+    {"id": "club-new", "topics": ["nightlife"], "label": "New venues", "points": 30, "far": 20, "match": "resmi dibuka|dibuka|segera buka|pembukaan|menjamur|hadir di|new (club|venue|nightclub|space)|opens?\\b|(club|venue|festival) (launch|opening)|launches (new )?(club|venue|festival)"},
+    {"id": "festival", "topics": ["nightlife"], "label": "Festivals and events", "points": 28, "far": 14, "match": "\\bdwp|djakarta warehouse|\\bfestival|line-?up|tomorrowland|ultra (bali|miami|music)"},
+    {"id": "club-crowds", "topics": ["nightlife"], "label": "Crowds and nights out", "points": 26, "far": 14, "match": "tahun baru|new year|keramaian|kepadatan|wisatawan|turis|goes? out|nightlife|party|parties|pesta|dugem|clubbing"},
+    {"id": "club-djs", "topics": ["nightlife"], "label": "DJs and sound", "points": 16, "far": 6, "match": "\\bdjs?\\b|techno|(deep|tech|progressive|afro) house|house music|disco\\b|\\braves?\\b|\\bmix\\b|remix|album|\\bep\\b|residen(t|cy)|sound ?system|laser"}
   ],
+  "nightlife": {
+    "feeds": [
+      {"topic": "nightlife", "source": "", "url": "https://news.google.com/rss/search?q=(%22hiburan+malam%22+OR+%22kelab+malam%22+OR+%22klub+malam%22+OR+diskotek+OR+%22beach+club%22+OR+nightclub)+(Jakarta+OR+Bali+OR+Badung+OR+Denpasar+OR+Canggu+OR+Kuta)+when:7d&hl=id&gl=ID&ceid=ID:id"},
+      {"topic": "nightlife", "source": "", "url": "https://news.google.com/rss/search?q=(%22pajak+hiburan%22+OR+%22PBJT+hiburan%22+OR+%22minuman+beralkohol%22+OR+miras+OR+%22jam+operasional+hiburan+malam%22+OR+%22izin+hiburan+malam%22)+(aturan+OR+tarif+OR+cukai+OR+perda+OR+izin+OR+larangan+OR+jam)+when:7d&hl=id&gl=ID&ceid=ID:id"},
+      {"topic": "nightlife", "source": "", "url": "https://news.google.com/rss/search?q=(%22Djakarta+Warehouse+Project%22+OR+%22DWP+2026%22+OR+%22DWP+2027%22+OR+%22festival+musik+elektronik%22+OR+clubbing)+(Jakarta+OR+Bali+OR+DJ)+when:7d&hl=id&gl=ID&ceid=ID:id"},
+      {"topic": "nightlife", "source": "", "url": "https://news.google.com/rss/search?q=(nightclub+OR+nightlife+OR+%22beach+club%22+OR+%22entertainment+tax%22+OR+%22alcohol%22)+(Bali+OR+Jakarta)+when:7d&hl=en-ID&gl=ID&ceid=ID:en"},
+      {"topic": "nightlife", "source": "Mixmag Asia", "url": "https://mixmag.asia/rss.xml"},
+      {"topic": "nightlife", "source": "DJ Mag", "url": "https://djmag.com/feed"},
+      {"topic": "nightlife", "source": "Mixmag", "url": "https://mixmag.net/rss.xml"}
+    ],
+    "days": 7,
+    "about": "hiburan malam|\\bthm\\b|kelab malam|klub malam|club malam|\\bkelab\\b|dugem|malam.*(canggu|tibubeneng|seminyak|legian|\\bkuta\\b|senopati|\\bscbd\\b)|(canggu|tibubeneng|seminyak|legian|\\bkuta\\b|senopati|\\bscbd\\b).*malam|diskotek|diskotik|beach ?club|night ?club|nightlife|clubbing|pajak hiburan|pbjt (hiburan|kelab|jasa kesenian)|karaoke|\\bmiras\\b|minuman (beralkohol|keras)|alcohol|\\bdwp ?(20)?2\\d|djakarta warehouse|\\bdj\\b|\\bbar\\b|social house|\\brave\\b|techno|entertainment tax",
+    "here": "jakarta|\\bjaksel|\\bjakbar|\\bjaktim|\\bjakut|\\bjakpus|\\bdki\\b|\\bpik\\b|\\bscbd\\b|kemang\\b|senopati|blok m\\b|kemayoran|\\bdwp|djakarta|\\bbali(?!k|t|h)|nusabali|badung|denpasar|canggu|seminyak|\\bkuta\\b|uluwatu|ungasan|tibubeneng|berawa\\b|legian|jimbaran|savaya|potato head|\\bfinns\\b|\\batlas\\b",
+    "national": "\\bcukai\\b|(?-i:\\bMK\\b)|\\bdjbc\\b|kemenkeu|menkeu|\\bmenteri|kemendag|pemerintah pusat|\\bdpr\\b(?! ?(d|k))|\\bruu\\b|mahkamah|\\buu\\b|perpres|permendag|se-indonesia|nasional|(?<!di )indonesia",
+    "skip": "rashford|legenda mu|timnas|liga \\d|striker|gelandang|\\bbek\\b|carse|cricket|ppkm|natal 202[0-5]|202[0-5]\\b|dharma wanita|selundup|gagalkan|\\bsita\\b|disita|miras ilegal|(botol|liter|dus) miras|sembako|natal dwp|(bupati|ketua|pengurus) dwp|\\bft\\.|\\(audio\\)|musnahkan|dimusnahkan|oplosan|rekomendasi|kuliner|resep|travel insurance|giveaway|radio \\d+|horoscope|under rs",
+    "skipFrom": "tribratanews|\\.go\\.id|polri\\b|prnewswire|pr newswire|haute living|kumparan",
+    "rules": ["club-tax", "club-ban", "club-hours", "club-alcohol-ban", "club-safety", "club-alcohol", "club-raid", "club-licence"],
+    "common": "tempat hiburan malam kelab klub club clubs nightclub beach bar polisi satpol jakarta bali denpasar tahun baru dj dan festival mixmag asia new year radio"
+  },
+  "figures": {
+    "markets": [
+      {"id": "id10", "name": "Indonesia 10-year bond", "value": "8.14%", "day": "2026-12-22"},
+      {"id": "us10", "name": "US 10-year bond", "value": "5.04%", "day": "2026-12-24"},
+      {"id": "brent", "name": "Brent oil", "value": "US$93", "day": "2026-12-22"}
+    ],
+    "reports": [
+      {"id": "inflation", "name": "Inflation", "value": "3.01%", "says": "Nov, was 3.23%"},
+      {"id": "growth", "name": "Growth", "value": "5.47%", "says": "Q3, was 5.29%"},
+      {"id": "bi-rate", "name": "BI Rate", "value": "6.25%", "says": "Dec, was 6%"},
+      {"id": "pmi", "name": "Factories (PMI)", "value": "54.8", "says": "Nov, was 54.0"},
+      {"id": "trade", "name": "Trade", "value": "+US$1.65bn", "says": "Oct"},
+      {"id": "reserves", "name": "Reserves", "value": "US$147.9bn", "says": "Nov, was 146.8"}
+    ]
+  },
   "bigSum": "triliun|rp ?\\d+([.,]\\d+)? ?t\\b|\\btrillion\\b",
   "shock": "anjlok|ambruk|\\brekor\\b|terendah|terburuk|trading halt|record low|plunge|emergency|surprise|krisis",
   "routine": [
